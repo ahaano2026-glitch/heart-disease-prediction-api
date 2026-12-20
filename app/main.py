@@ -33,16 +33,29 @@ MODEL_TYPE = model_artifact["model_type"]
 
 app = FastAPI(
     title="Heart Disease Prediction API",
-    description=(
-        "An educational Machine Learning API "
-        "using Logistic Regression."
-    ),
+    description="An educational Machine Learning API using Logistic Regression.",
     version="1.0.0"
 )
 
 
 # -------------------------------------
-# 3. Health Check Endpoint
+# 3. Homepage Endpoint
+# -------------------------------------
+
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to Heart Disease Prediction API",
+        "description": "An educational Machine Learning API using Logistic Regression.",
+        "documentation": "/docs",
+        "health_check": "/health",
+        "model_information": "/info",
+        "prediction_endpoint": "/predict"
+    }
+
+
+# -------------------------------------
+# 4. Health Check Endpoint
 # -------------------------------------
 
 @app.get("/health", response_model=HealthResponse)
@@ -55,7 +68,7 @@ def health_check():
 
 
 # -------------------------------------
-# 4. Model Information Endpoint
+# 5. Model Information Endpoint
 # -------------------------------------
 
 @app.get("/info")
@@ -70,28 +83,23 @@ def model_info():
 
 
 # -------------------------------------
-# 5. Prediction Endpoint
+# 6. Prediction Endpoint
 # -------------------------------------
 
 @app.post("/predict", response_model=PredictionResponse)
 def predict_heart_disease(data: HeartDiseaseInput):
 
-    # Convert input data into dictionary
     input_data = data.model_dump()
 
-    # Create DataFrame using the correct feature order
     input_df = pd.DataFrame(
         [input_data],
         columns=FEATURES
     )
 
-    # Generate prediction
     prediction = model.predict(input_df)[0]
 
-    # Generate probability of class 1
     probability = model.predict_proba(input_df)[0][1]
 
-    # Return response
     return {
         "heart_disease": bool(prediction == 1),
         "probability": round(float(probability), 4)
