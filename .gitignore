@@ -1,0 +1,25 @@
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE files
+.vscode/
+
+# Testing and cache
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Git
+.git/
+
+# Dataset - exclude until its redistribution licence is confirmed
+heart.csv
